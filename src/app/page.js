@@ -7,9 +7,6 @@ import {
   Text,
   Button,
   Stack,
-  Input,
-  InputGroup,
-  InputRightElement,
   SimpleGrid,
   Image,
   Flex,
@@ -24,7 +21,6 @@ import {
   useToast,
   Divider,
 } from '@chakra-ui/react';
-import { SearchIcon } from '@chakra-ui/icons';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Navbar from '@/components/Navbar/Navbar';
@@ -32,6 +28,9 @@ import Footer from '@/components/Footer/Footer';
 import CourseCard from '@/components/CourseCard/CourseCard';
 import { api } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
+import HeroSection from '@/components/HeroSection/HeroSection';
+import TestimonialSection from '@/components/Testimonials/Testimonials';
+import CTASection from '@/components/CTA/CTA';
 
 export default function Home() {
   const [courses, setCourses] = useState([]);
@@ -46,7 +45,6 @@ export default function Home() {
   useEffect(() => {
     api.get('/courses/get_all_courses')
       .then(data => {
-        // Display only first 4-8 courses on home
         setCourses(data.slice(0, 8));
         setLoading(false);
       })
@@ -102,43 +100,7 @@ export default function Home() {
   return (
     <Box minH="100vh">
       <Navbar />
-
-      {/* Hero Section */}
-      <Box as="section" bg="gray.50" py={20} position="relative" overflow="hidden">
-        <Container maxW={'container.xl'}>
-          <Box
-            bg="white"
-            p={10}
-            maxW="500px"
-            boxShadow="lg"
-            zIndex="2"
-            position="relative"
-            borderRadius="md"
-          >
-            <Heading as="h1" fontSize="4xl" mb={4} fontWeight={800}>
-              Unlock Your Potential with EduFlow
-            </Heading>
-            <Text fontSize="lg" color="gray.600" mb={8}>
-              Learn from industry experts and get certified. Join over 5 million learners worldwide.
-            </Text>
-            <InputGroup size="lg">
-              <Input
-                placeholder="What do you want to learn?"
-                borderRadius="full"
-                bg="gray.50"
-                _focus={{ bg: 'white', borderColor: 'brand.500' }}
-              />
-              <InputRightElement width="4.5rem">
-                <Button h="1.75rem" size="sm" onClick={() => { }} bg="brand.500" color="white" borderRadius="full">
-                  <SearchIcon />
-                </Button>
-              </InputRightElement>
-            </InputGroup>
-          </Box>
-        </Container>
-      </Box>
-
-      {/* Courses Section */}
+      <HeroSection />
       <Container maxW={'container.xl'} py={16}>
         <Flex justify="space-between" align="center" mb={8}>
           <Box>
@@ -176,8 +138,8 @@ export default function Home() {
           </SimpleGrid>
         )}
       </Container>
-
-      {/* Purchase Modal */}
+      <TestimonialSection />
+      <CTASection />
       <Modal isOpen={isOpen} onClose={onClose} size="lg" isCentered>
         <ModalOverlay backdropFilter="blur(5px)" />
         <ModalContent borderRadius="xl">
@@ -238,7 +200,6 @@ export default function Home() {
           </ModalFooter>
         </ModalContent>
       </Modal>
-
       <Footer />
     </Box>
   );
